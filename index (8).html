@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08050f">
+<title>Natok Studio PRO</title>
+<style>
+:root{--bg:#08050f;--card:#0f0a1a;--ln:#2a2040;--tx:#eee9f8;--mu:#8f86a6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:13px/1.4 "Noto Sans Bengali",system-ui,sans-serif;padding:8px 8px 40px;max-width:520px;margin:auto}
+.top{display:flex;align-items:center;gap:10px;padding:10px;background:linear-gradient(90deg,#1b0f33,#0b0716);border-radius:12px;margin-bottom:8px}
+.logo{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#b04dff,#ff4d8d);display:grid;place-items:center;font-size:22px}
+.top h1{flex:1;margin:0;font-size:18px}.pro{background:linear-gradient(90deg,#f5b73a,#ff9a2e);color:#241500;font-weight:800;font-size:11px;padding:2px 8px;border-radius:6px;margin-left:6px}
+.api{font-size:11px;color:#3ddc97;border:1px solid #1b6a4b;border-radius:14px;padding:3px 9px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
+button,.b{font:600 12px/1.4 "Noto Sans Bengali",system-ui,sans-serif;color:var(--tx);background:#171122;border:1.5px solid var(--ln);border-radius:9px;padding:9px 4px;cursor:pointer;text-align:center;display:block}
+.pu{border-color:#7b3dff;background:#1d1236}.gr{border-color:#1f8f66;background:#0d1f1a}.or{border-color:#b9741d;background:#251707}.rd{border-color:#8c2038;background:#240a12}.cy{border-color:#18b8d8;background:#08202a}.pk{border-color:#ff3d7f;background:#ff2f6e;color:#fff}.on{box-shadow:0 0 0 2px #ffd34d inset}
+button:disabled{opacity:.45}:focus-visible{outline:2px solid #3ddc97;outline-offset:1px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:10px;margin-bottom:8px}
+.hd{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;font-weight:700;color:#c8bde0;font-size:12px;letter-spacing:.3px}
+.hd .sp{flex:1}.hd button{padding:7px 10px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}.row>.f{flex:1;min-width:90px}
+input[type=text],input[type=number],select,textarea{width:100%;background:#0a0713;color:var(--tx);border:1.5px solid var(--ln);border-radius:9px;padding:8px;font:inherit;font-size:13px}
+textarea{min-height:84px;resize:vertical}select.c{border-color:#7b3dff}
+input[type=range]{width:100%;accent-color:#a15cff}input[type=file]{display:none}
+.tg{width:44px;height:22px;border-radius:12px;background:#2a2040;position:relative;cursor:pointer;flex:0 0 auto;border:0;padding:0}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.15s}.tg.on::after{left:25px}.tg.on{background:#a15cff;box-shadow:none}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.vg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.wave{height:34px;border:1.5px solid var(--ln);border-radius:9px;margin-top:8px;display:flex;align-items:center;padding:0 10px;color:#ff7a5c;justify-content:flex-end;font-size:12px}
+video,#big{width:100%;border-radius:10px;background:#000;max-height:40vh}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:8px}
+.th{position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;border:2px solid transparent}.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th.s{border-color:#3ddc97}.th.d{border-color:#ff9a2e}.th i{position:absolute;left:4px;top:3px;font:700 10px system-ui;background:#000b;padding:1px 5px;border-radius:5px;font-style:normal}
+.th b{position:absolute;right:4px;top:3px;font:700 10px system-ui;background:#ff9a2e;color:#201000;padding:1px 5px;border-radius:5px}
+.pill{display:inline-block;background:#251707;border:1px solid #b9741d;color:#ffb85c;border-radius:6px;padding:1px 8px;font-size:12px}
+.bar{height:8px;background:#241b3a;border-radius:6px;overflow:hidden;margin-top:8px}.bar div{height:100%;width:0;background:linear-gradient(90deg,#a15cff,#ff4d8d)}
+#st{font-size:12.5px;color:var(--mu);margin-top:6px;min-height:18px;position:sticky;bottom:0;background:var(--bg);padding:8px 6px;z-index:9;border-top:1px solid var(--ln)}#st.e{color:#ff7a95}
+.ft{display:flex;gap:8px}.ft select{flex:0 0 38%}#export{flex:1;padding:13px;font-size:15px;background:linear-gradient(90deg,#8b4dff,#ff3d7f);border:0}
+.api{cursor:pointer}.api.bad{color:#ff7a95;border-color:#8c2038}.hid{display:none}.mini{padding:5px 11px;width:auto}
+</style>
+</head>
+<body>
+<div class="top"><div class="logo">🎬</div><h1>Natok Studio<span class="pro">PRO</span></h1><span class="api" id="apiS">Custom API</span></div>
+
+<div class="g4">
+ <button class="" id="bCrop">✂ Crop</button><button class="pu" id="bGen">✦ Generate</button><button class="" id="bGal">▣ Gallery</button><label class="b pu" for="vf">⬆ Upload Video</label>
+ <label class="b gr" for="pf">📷 Upload Photos</label><button class="or" id="bEx">▤ Extra Frame</button><button class="rd" id="bReset">↻ Reset</button><button class="cy" id="bKey">🔑 API Key</button>
+</div>
+<input id="vf" type="file" accept="video/*"><input id="pf" type="file" accept="image/*" multiple>
+
+<!-- panels -->
+<div id="pCrop" class="card hid">
+ <div class="hd">CROP / TIMELINE <span class="sp"></span><span class="pill" id="vdur">0:00</span></div>
+ <video id="vid" controls playsinline></video>
+ <div class="row"><div class="f">Start <b id="sv">0:00</b><input id="s0" type="range" min="0" max="100" step="0.1" value="0"></div><div class="f">End <b id="ev">0:00</b><input id="s1" type="range" min="0" max="100" step="0.1" value="100"></div></div>
+ <div class="row"><div class="f">Zoom <b id="czv">100</b>%<input id="cz" type="range" min="100" max="150" value="100"></div><div class="f">Bright<input id="br" type="range" min="70" max="140" value="100"></div><div class="f">Contrast<input id="ct" type="range" min="70" max="160" value="110"></div><div class="f">Color<input id="sa" type="range" min="50" max="180" value="110"></div></div>
+ <div class="hd" style="margin-top:10px">AUTO INTERVAL CAPTURE (16:9)</div>
+ <div class="chips" id="ivc" style="grid-template-columns:repeat(6,1fr)"></div>
+ <div class="row"><button class="pu f" id="cap">⚡ Start 16:9 Auto Capture</button><button class="mini" id="one">+ Now</button></div>
+</div>
+
+<div id="pGal" class="card hid">
+ <div class="hd">GALLERY <span class="pill" id="cnt">0</span><span class="sp"></span><button id="selAll">Select All</button><button class="rd" id="del">Delete</button></div>
+ <div class="row" style="margin-top:0"><button class="or f" id="dup">Duplicate Auto Select</button><div class="f" style="min-width:140px">Match <b id="dv">90</b>%<input id="dt" type="range" min="70" max="98" value="90"></div></div>
+ <div class="grid" id="grid"></div>
+</div>
+
+<div id="pEx" class="card hid" style="border-color:#b9741d">
+ <div class="hd">EXTRA FRAME (ভিডিও শেষে আলাদা ফ্রেম)</div>
+ <div id="exInfo" style="color:var(--mu)">কিছু নির্বাচিত নেই। Gallery থেকে ১টি ছবি নির্বাচন করে নিচের বাটন চাপুন।</div>
+ <div class="row"><button class="or f" id="exPick">Use selected picture</button><button class="rd" id="exRm">Remove</button></div>
+ <div class="hd" style="margin-top:10px">ভিডিও শেষে কতক্ষণ থাকবে</div>
+ <div class="chips" id="exc"></div>
+</div>
+
+<div class="card">
+ <div class="hd">🗒 VOICEOVER NARRATION SCRIPT: <span class="sp"></span><label class="b pu mini" for="af">⬆ Select Video File</label></div>
+ <div class="row" style="margin-top:0"><button id="bExp" class="mini">Expand Script</button>
+  <span style="display:flex;align-items:center;gap:6px;border:1.5px solid #7b3dff;border-radius:9px;padding:5px 9px"><b>CC</b><button class="tg" id="cc" aria-label="CC"></button></span>
+  <div class="f"><input id="dur" type="number" min="10" placeholder="⏱ Duration (sec)"></div></div>
+ <textarea id="script" placeholder="Enter script here (or import voice to auto-fill)..." style="margin-top:8px"></textarea>
+ <div class="wave" id="wave">0:00s</div>
+ <button class="pu mini" id="imp" style="margin-top:8px">⬆ Import</button><input id="af" type="file" accept="audio/*,video/*">
+</div>
+
+<div class="card">
+ <div class="hd">♫ BACKGROUND MUSIC</div>
+ <div class="row" style="margin-top:0"><div class="f" style="flex:3"><select id="bgs" class="c" style="border-color:#8c2038"><option value="0">No BGM</option><option value="1">My file</option></select></div><button class="rd" id="bgPlay">▶ Play</button><label class="b rd" for="bf">⬆ Upload</label></div>
+ <input id="bf" type="file" accept="audio/*"><div class="row">Volume <b id="bgv">18</b>%<div class="f"><input id="bg" type="range" min="0" max="60" value="18"></div></div>
+</div>
+
+<div class="card">
+ <div class="hd"><span style="background:#ff7a2e;padding:1px 6px;border-radius:6px">✂</span> H-CONTROL <span class="sp"></span>
+  <button class="rd mini" id="hHook">⬆ Input Hook</button><button class="or mini" id="hRe">↻ Regenerate</button></div>
+ <div class="row" style="margin-top:0"><label class="b f" for="lf" style="flex:1.3;border-radius:20px">● Channel</label><input id="lf" type="file" accept="image/*">
+  <span style="display:flex;align-items:center;gap:6px;border:1.5px solid var(--ln);border-radius:20px;padding:3px 10px"><button class="mini" id="lgM" style="border:0;background:none">−</button><b id="lgv">35</b>%<button class="mini" id="lgP" style="border:0;background:none">+</button></span></div>
+ <input id="hf" type="file" accept="image/*,video/*">
+ <div class="row"><button class="f or" id="ldB" style="border-radius:20px;text-align:left">⟳ Loading</button><span class="f" style="display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid #18b8d8;border-radius:20px;padding:6px;background:#08202a">✦ Border Light <button class="tg" id="bl"></button></span>
+  <div class="f"><select id="frm" class="c"><option value="none">Frame</option><option value="cine">Cinema bars</option><option value="pola">Polaroid</option><option value="gold">Golden border</option></select></div></div>
+ <div class="chips" id="lic"></div>
+</div>
+
+<div class="card" style="padding:8px">
+ <div class="row" style="margin-top:0">
+  <div class="f"><div class="hd" style="margin:0 0 4px">⚡ SPEED <b>(voice)</b></div><select id="spd" class="c" style="border-color:#b9741d"><option>0.8</option><option>0.9</option><option selected>1.0</option><option>1.1</option><option>1.2</option><option>1.4</option><option>1.6</option></select></div>
+  <div class="f"><div class="hd" style="margin:0 0 4px">☰ OVERLAY</div><select id="ovl" class="c" style="border-color:#18b8d8"><option value="none">None</option><option>Rain</option><option>Snow</option><option>Embers</option><option>Dust</option><option>Love</option><option>Damage film</option><option>Glowing</option></select></div>
+  <div class="f"><div class="hd" style="margin:0 0 4px">✦ FX STYLE</div><select id="fx" class="c" style="border-color:#b9741d"><option value="drama">Drama Pro</option><option value="none">None</option><option value="warm">Warm</option><option value="bw">B&amp;W</option></select></div></div>
+ <div class="row">
+  <div class="f">Per photo <b id="slv">3.2</b>s<input id="sl" type="range" min="1.5" max="8" step="0.1" value="3.2"></div>
+  <div class="f">Zoom fx <b id="zv">12</b>%<input id="zm" type="range" min="0" max="40" value="12"></div>
+  <div class="f"><select id="shuf" class="c"><option value="1">Shuffle</option><option value="0">In order</option></select></div></div>
+</div>
+
+<div class="card">
+ <div class="hd">🔊 VOICE SETTINGS <span class="sp"></span><select class="c" style="width:auto" disabled><option>Gemini Studio</option></select></div>
+ <div class="vg" id="vo"></div>
+ <div class="row"><div class="f"><input id="vst" type="text" placeholder="Voice style (optional)"></div><button class="pu" id="tts">Make Voice</button><button class="pu" id="pvB">▶ Preview</button><span class="pill" id="vi">no voice</span></div>
+</div>
+
+<div class="ft"><select id="res" class="c" style="border-color:#1f8f66"><option value="1080">1080p HD</option><option value="720">720p</option></select><button id="export">✦ Video Export</button></div>
+<div class="bar"><div id="pb"></div></div><div id="st">Upload video → Crop → Auto Capture → Generate → Video Export</div>
+<video id="big" controls playsinline class="hid" style="margin-top:8px"></video>
+<a id="dl" class="b gr hid" style="margin-top:8px;text-decoration:none">⬇ Download video</a>
+<canvas id="cv" class="hid"></canvas>
+
+<script>
+const $=i=>document.getElementById(i);
+let WL=null,frames=[],voice='Zephyr',vbuf=null,bgf=null,ac=null,busy=false,logo=null,hook=null,exF=null,exDur=0,ivl=3,loadInt=0,logoSz=35,seed=1;
+const say=(t,e)=>{$('st').textContent=t;$('st').className=e?'e':''};
+const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const getAC=()=>ac||(ac=new (window.AudioContext||window.webkitAudioContext)());
+let KEY='';try{KEY=localStorage.getItem('gk')||''}catch(e){}
+const setApi=()=>{const a=$('apiS');if(KEY){a.textContent='API ✓ …'+KEY.slice(-4);a.className='api'}else{a.textContent='API Key নেই';a.className='api bad'}};
+async function testKey(){say('Key পরীক্ষা হচ্ছে...');try{await gemM('txt',{contents:[{parts:[{text:'Say OK'}]}]});say('✓ API Key ঠিক আছে, কাজ করছে।')}catch(e){say(e.message,1)}}
+const askKey=()=>{const k=prompt('Gemini API Key (Google AI Studio):',KEY);if(k!==null){KEY=k.replace(/\s+/g,'');try{localStorage.setItem('gk',KEY)}catch(e){}setApi();if(KEY)testKey();else say('Key মুছে ফেলা হয়েছে।')}};
+$('bKey').onclick=askKey;$('apiS').onclick=askKey;setApi();
+const tg=(id)=>{$(id).onclick=()=>$(id).classList.toggle('on')};tg('cc');tg('bl');
+function chips(id,list,cur,fn){const h=$(id);h.innerHTML='';list.forEach(([l,v])=>{const b=document.createElement('button');b.textContent=l;if(v===cur)b.classList.add('pk');b.onclick=()=>{[...h.children].forEach(x=>x.classList.remove('pk'));b.classList.add('pk');fn(v)};h.appendChild(b)})}
+chips('ivc',[['1s',1],['2s',2],['3s',3],['5s',5],['10s',10],['20s',20]],3,v=>ivl=v);
+chips('lic',[['Off (0s)',0],['10 Seconds',10],['30 Seconds',30],['1 Minute',60],['2 Minutes',120],['3 Minutes',180]],0,v=>loadInt=v);
+chips('exc',[['Off',0],['10s',10],['30s',30],['1m',60],['2m',120],['5m',300]],0,v=>exDur=v);
+['Kore','Aoede','Zephyr','Fenrir','Charon','Puck'].forEach(v=>{const b=document.createElement('button');b.textContent=v;if(v===voice)b.className='pu on';b.onclick=()=>{voice=v;[...$('vo').children].forEach(x=>x.className=x===b?'pu on':'')};$('vo').appendChild(b)});
+[['dt','dv'],['sl','slv'],['zm','zv'],['bg','bgv'],['cz','czv']].forEach(([a,b])=>$(a).oninput=()=>$(b).textContent=$(a).value);
+$('lgM').onclick=()=>{logoSz=Math.max(10,logoSz-5);$('lgv').textContent=logoSz};$('lgP').onclick=()=>{logoSz=Math.min(80,logoSz+5);$('lgv').textContent=logoSz};
+const P=['pCrop','pGal','pEx'];function show(id,btn){const open=$(id).classList.contains('hid');P.forEach(p=>$(p).classList.add('hid'));['bCrop','bGal','bEx'].forEach(b=>$(b).classList.remove('on'));if(open){$(id).classList.remove('hid');$(btn).classList.add('on')}}
+$('bCrop').onclick=()=>show('pCrop','bCrop');$('bGal').onclick=()=>show('pGal','bGal');$('bEx').onclick=()=>show('pEx','bEx');
+$('bReset').onclick=()=>{if(confirm('সব রিসেট করবেন?'))location.reload()};
+$('bGen').onclick=()=>$('gen_').click();
+const imgFile=async f=>{const im=await createImageBitmap(f);return im};
+$('lf').onchange=async e=>{if(e.target.files[0]){logo=await imgFile(e.target.files[0]);say('Channel লোগো যোগ হয়েছে।')}};
+$('hHook').onclick=()=>$('hf').click();let hookF=null,hookDur=3;
+$('hf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ if(f.type.startsWith('video/')){const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='metadata';v.src=URL.createObjectURL(f);
+  try{await new Promise((ok,no)=>{v.onloadedmetadata=ok;v.onerror=()=>no(new Error('এই ভিডিও খোলা যায়নি।'))})}catch(err){return say(err.message,1)}
+  hookF=f;hook=null;hookDur=Math.min(15,Math.max(1,v.duration||3));say('Input Hook ভিডিও যোগ হয়েছে ('+hookDur.toFixed(1)+' সেকেন্ড, সর্বোচ্চ ১৫)। ভিডিওর শুরুতে চলবে।')}
+ else{try{hook=await imgFile(f);hookF=null;hookDur=3;say('Input Hook ছবি যোগ হয়েছে (শুরুতে ৩ সেকেন্ড)।')}catch(err){say('ছবি খোলা যায়নি।',1)}}};
+$('hRe').onclick=()=>{seed++;say('ছবির ক্রম নতুন করে এলোমেলো হবে (এক্সপোর্টের সময়)।')};
+$('ldB').onclick=()=>say('Loading ব্যানার নিচের সময় বেছে নিলে ওই বিরতিতে ৩ সেকেন্ড করে দেখাবে।');
+$('bf').onchange=e=>{bgf=e.target.files[0]||null;if(bgf)$('bgs').value='1'};
+$('bgs').onchange=()=>{if($('bgs').value==='0')bgf=null};
+let pv=null;$('bgPlay').onclick=()=>{if(pv){pv.pause();pv=null;$('bgPlay').textContent='▶ Play';return}if(!bgf)return say('আগে Upload দিয়ে মিউজিক বেছে নিন।',1);pv=new Audio(URL.createObjectURL(bgf));pv.play();$('bgPlay').textContent='■ Stop'};
+
+// video + capture
+const vid=$('vid'),cap=document.createElement('canvas');cap.width=1280;cap.height=720;const cc=cap.getContext('2d');
+$('vf').onchange=e=>{const f=e.target.files[0];if(!f)return;vid.src=URL.createObjectURL(f);
+ vid.onloadedmetadata=()=>{const d=vid.duration;$('s0').max=$('s1').max=d;$('s0').value=0;$('s1').value=d;$('sv').textContent='0:00';$('ev').textContent=mmss(d);$('vdur').textContent=mmss(d);P.forEach(p=>$(p).classList.add('hid'));$('pCrop').classList.remove('hid');$('bCrop').classList.add('on');say('ভিডিও লোড: '+mmss(d)+'। Auto Capture চাপুন।')}};
+$('s0').oninput=()=>{if(+$('s0').value>+$('s1').value-.5)$('s0').value=Math.max(0,+$('s1').value-.5);$('sv').textContent=mmss($('s0').value)};$('s1').oninput=()=>{if(+$('s1').value<+$('s0').value+.5)$('s1').value=Math.min(+$('s1').max,+$('s0').value+.5);$('ev').textContent=mmss($('s1').value)};
+const filt=()=>`brightness(${$('br').value}%) contrast(${$('ct').value}%) saturate(${$('sa').value}%)`;
+function cover(ctx,s,sw,sh,W,H,z){const k=Math.max(W/sw,H/sh)*z,w=sw*k,h=sh*k;ctx.drawImage(s,(W-w)/2,(H-h)/2,w,h)}
+const seek=t=>new Promise(r=>{const h=()=>{clearTimeout(to);vid.removeEventListener('seeked',h);r()};const to=setTimeout(h,4000);vid.addEventListener('seeked',h);vid.currentTime=t});
+const toBlob=c=>new Promise(r=>c.toBlob(r,'image/jpeg',.88));
+async function hashOf(c){const t=document.createElement('canvas');t.width=t.height=8;const x=t.getContext('2d');x.drawImage(c,0,0,8,8);const d=x.getImageData(0,0,8,8).data,g=[];for(let i=0;i<64;i++)g.push(d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11);const m=g.reduce((a,b)=>a+b)/64;return g.map(v=>v>m?1:0)}
+async function addC(c){const blob=await toBlob(c);frames.push({blob,url:URL.createObjectURL(blob),sel:false,dup:false,hash:await hashOf(c)})}
+const CF='filter' in CanvasRenderingContext2D.prototype&&!/iPhone|iPad|Macintosh/.test(navigator.userAgent);
+function adj(x,W,H,b,s){x.save();if(b<100){x.fillStyle='rgba(0,0,0,'+(100-b)/100*.9+')';x.fillRect(0,0,W,H)}else if(b>100){x.globalCompositeOperation='soft-light';x.fillStyle='rgba(255,255,255,'+Math.min(1,(b-100)/40)+')';x.fillRect(0,0,W,H)}
+ if(s<100){x.globalCompositeOperation='saturation';x.globalAlpha=(100-s)/100*.9;x.fillStyle='#808080';x.fillRect(0,0,W,H)}else if(s>100){x.globalCompositeOperation='saturation';x.globalAlpha=Math.min(.6,(s-100)/100);x.fillStyle='#f0206a';x.fillRect(0,0,W,H)}x.restore()}
+function fxFB(x,W,H,f){x.save();if(f==='bw'){x.globalCompositeOperation='saturation';x.fillStyle='#000'}else if(f==='warm'){x.globalCompositeOperation='multiply';x.fillStyle='rgb(255,226,190)'}else{x.restore();return}x.fillRect(0,0,W,H);x.restore()}
+async function grab(){cc.fillStyle='#000';cc.fillRect(0,0,1280,720);if(CF)cc.filter=filt();cover(cc,vid,vid.videoWidth,vid.videoHeight,1280,720,$('cz').value/100);cc.filter='none';if(!CF)adj(cc,1280,720,+$('br').value,+$('sa').value)}
+$('cap').onclick=async()=>{if(busy)return;busy=true;vid.pause();const a=+$('s0').value,b=+$('s1').value;if(b-a<.5){busy=false;return say('Start আর End এর মাঝে অন্তত ০.৫ সেকেন্ড ফাঁক রাখুন।',1)}const tot=Math.max(1,Math.floor((b-a)/ivl));let n=0;
+ try{for(let t=a;t<b-.2;t+=ivl){await seek(t);await grab();await addC(cap);n++;$('pb').style.width=(n/tot*100)+'%';say('Capturing '+n+'/'+tot)}}catch(e){say(e.message,1)}
+ draw_();$('pb').style.width='0';say(n+' frames captured → Gallery');busy=false};
+$('one').onclick=async()=>{await grab();await addC(cap);draw_();say('+1 frame')};
+$('pf').onchange=async e=>{for(const f of e.target.files){const im=await imgFile(f);cc.filter='none';cc.fillStyle='#000';cc.fillRect(0,0,1280,720);cover(cc,im,im.width,im.height,1280,720,1);await addC(cap)}draw_();e.target.value='';P.forEach(p=>$(p).classList.add('hid'));$('pGal').classList.remove('hid')};
+function draw_(){$('cnt').textContent=frames.length;$('bGal').textContent='▣ Gallery'+(frames.length?' ('+frames.length+')':'');const g=$('grid');g.innerHTML='';
+ frames.forEach((f,i)=>{const d=document.createElement('div');d.className='th'+(f.sel?' s':'')+(f.dup?' d':'');d.innerHTML='<img loading="lazy" src="'+f.url+'" alt=""><i>'+String(i+1).padStart(2,'0')+'</i>'+(f.dup?'<b>DUP</b>':'');d.onclick=()=>{f.sel=!f.sel;d.classList.toggle('s',f.sel)};g.appendChild(d)})}
+$('selAll').onclick=()=>{const v=!frames.every(f=>f.sel);frames.forEach(f=>f.sel=v);draw_()};
+$('dup').onclick=()=>{const th=Math.round(64*(1-$('dt').value/100));frames.forEach(f=>f.dup=false);let n=0;for(let i=1;i<frames.length;i++)for(let j=0;j<i;j++){if(frames[j].dup)continue;let h=0;for(let k=0;k<64;k++)h+=frames[i].hash[k]!==frames[j].hash[k];if(h<=th){frames[i].dup=true;frames[i].sel=true;n++;break}}draw_();say(n+' duplicates selected → Delete')};
+$('del').onclick=()=>{const n=frames.filter(f=>f.sel).length;if(!n)return say('আগে ছবি নির্বাচন করুন।',1);if(!confirm(n+'টি মুছবেন?'))return;frames.filter(f=>f.sel).forEach(f=>URL.revokeObjectURL(f.url));if(exF&&exF.sel)exF=null;frames=frames.filter(f=>!f.sel);draw_();exInfo()};
+$('exPick').onclick=()=>{const s=frames.filter(f=>f.sel);if(s.length!==1)return say('Gallery থেকে ঠিক ১টি ছবি নির্বাচন করুন।',1);exF=s[0];exInfo()};
+$('exRm').onclick=()=>{exF=null;exInfo()};function exInfo(){$('exInfo').textContent=exF?'নির্বাচিত ফ্রেম #'+(frames.indexOf(exF)+1)+' (ভিডিও শেষে '+(exDur?exDur+' সেকেন্ড':'বন্ধ')+')':'কিছু নির্বাচিত নেই।'}
+
+// Gemini
+async function gem(model,body){if(!KEY)throw new Error('আগে "API Key" বাটনে Gemini Key দিন।');
+ const url='https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent?key='+encodeURIComponent(KEY);
+ for(let n=0;;n++){let r,j;
+  try{r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});j=await r.json()}catch(e){throw new Error('ইন্টারনেট সংযোগে সমস্যা: '+e.message)}
+  if(r.ok)return j;
+  const m=(j&&j.error&&j.error.message)||('API error '+r.status);
+  if((r.status===429||r.status>=500)&&n<3){for(let w=(n+1)*8;w>0;w--){say('Google ব্যস্ত/সীমা পূর্ণ ('+r.status+') — '+w+' সেকেন্ড পর আবার চেষ্টা হবে...');await new Promise(z=>setTimeout(z,1000))}continue}
+  if(r.status===429)throw new Error('ফ্রি কোটা বা মিনিটের সীমা শেষ। কিছুক্ষণ পর আবার চেষ্টা করুন। ('+m+')');
+  if(r.status===403||(r.status===400&&/api key/i.test(m)))throw new Error('API Key সমস্যা: '+m);
+  throw new Error(m)}}
+const MODELS={txt:['gemini-3.5-flash-lite','gemini-2.5-flash-lite','gemini-2.5-flash'],tts:['gemini-3.8-flash-tts','gemini-2.5-flash-preview-tts']};
+async function gemM(k,body){let L=MODELS[k].slice(),sv='';try{sv=localStorage.getItem('gm_'+k)||''}catch(_){}if(sv&&L.includes(sv))L=[sv,...L.filter(m=>m!==sv)];let last;
+ for(const m of L){try{const j=await gem(m,body);try{localStorage.setItem('gm_'+k,m)}catch(_){}return j}catch(e){last=e;if(!/not found|not supported|404|no longer available|deprecated/i.test(e.message))throw e}}throw last}
+const part=j=>{const p=j&&j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts&&j.candidates[0].content.parts[0];if(!p)throw new Error('Gemini কোনো উত্তর দেয়নি (সেফটি ফিল্টার বা সাময়িক সমস্যা)। আবার চেষ্টা করুন।');return p};
+const txt=j=>{const p=part(j);if(!p.text)throw new Error('Gemini লেখা ফেরত দেয়নি, আবার চেষ্টা করুন।');return p.text.trim()};
+const aud=j=>{const p=part(j);if(!p.inlineData)throw new Error('ভয়েস তৈরি হয়নি, আবার Make Voice চাপুন।');return p.inlineData.data};
+const b64=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(',')[1]);f.readAsDataURL(b)});
+const gb=document.createElement('button');gb.id='gen_';gb.className='hid';document.body.appendChild(gb);
+gb.onclick=async()=>{if(!frames.length)return say('আগে ফ্রেম তুলুন বা ছবি দিন।',1);say('Generating script from frames...');$('bGen').disabled=true;
+ try{const n=Math.min(12,frames.length),parts=[];for(let i=0;i<n;i++)parts.push({inlineData:{mimeType:'image/jpeg',data:await b64(frames[Math.floor(i*frames.length/n)].blob)}});
+  const secs=+$('dur').value||180;parts.push({text:'এগুলো একটি বাংলা নাটকের ক্রমানুসারে নেওয়া দৃশ্য। এগুলো দেখে রিভিউ ভিডিওর জন্য প্রায় '+Math.round(secs*2.2)+' শব্দের আকর্ষণীয় বাংলা ভয়েসওভার স্ক্রিপ্ট লেখো: গল্পের সারাংশ, অভিনয়, নির্দেশনা ও সংক্ষিপ্ত মূল্যায়ন। শুধু বলার কথা, কোনো শিরোনাম বা চিহ্ন ছাড়া।'});
+  const j=await gemM('txt',{contents:[{parts}]});$('script').value=txt(j);say('Script ready. পড়ে ঠিক করুন।')}catch(e){say(e.message,1)}$('bGen').disabled=false};
+$('bExp').onclick=async()=>{const s=$('script').value.trim();if(!s)return say('আগে স্ক্রিপ্ট লিখুন।',1);say('Expanding...');$('bExp').disabled=true;try{const secs=+$('dur').value||180;const j=await gemM('txt',{contents:[{parts:[{text:'নিচের বাংলা ভয়েসওভার স্ক্রিপ্টটি প্রায় '+Math.round(secs*2.2)+' শব্দে বিস্তারিত করো। শুধু চূড়ান্ত স্ক্রিপ্ট দাও।\n\n'+s}]}]});$('script').value=txt(j);say('Script expanded.')}catch(e){say(e.message,1)}$('bExp').disabled=false};
+function pcm(b){const s=atob(b),n=s.length>>1,buf=getAC().createBuffer(1,n,24000),d=buf.getChannelData(0);for(let i=0;i<n;i++){let v=s.charCodeAt(2*i)|(s.charCodeAt(2*i+1)<<8);if(v>=32768)v-=65536;d[i]=v/32768}return buf}
+$('tts').onclick=async()=>{const s=$('script').value.trim();if(!s)return say('আগে স্ক্রিপ্ট লিখুন।',1);$('tts').disabled=true;
+ try{const ch=s.match(/[^।\.\?!]+[।\.\?!]?\s*/g)||[s],gr=[];let cur='';for(const c of ch){if((cur+c).length>900){gr.push(cur);cur=c}else cur+=c}if(cur)gr.push(cur);const st=$('vst').value.trim(),bs=[];let i=0;
+  for(const g of gr){i++;say('TTS '+i+'/'+gr.length);const j=await gemM('tts',{contents:[{parts:[{text:st?'('+st+') '+g:g}]}],generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:voice}}}}});bs.push(pcm(aud(j)))}
+  const tot=bs.reduce((a,b)=>a+b.length,0),o=getAC().createBuffer(1,tot,24000);let p=0;bs.forEach(b=>{o.getChannelData(0).set(b.getChannelData(0),p);p+=b.length});vbuf=o;$('vi').textContent=mmss(o.duration);$('wave').textContent=mmss(o.duration)+'s';say('Voice ready. ▶ Preview চেপে শুনে নিন।')}catch(e){say(e.message,1)}$('tts').disabled=false};
+let pvSrc=null;const pvStop=()=>{if(pvSrc){try{pvSrc.stop()}catch(e){}pvSrc=null}$('pvB').textContent='▶ Preview'};
+$('pvB').onclick=async()=>{if(pvSrc)return pvStop();if(!vbuf)return say('আগে Make Voice চাপুন বা Import করুন।',1);const A=getAC();await A.resume();const sr=A.createBufferSource();sr.buffer=vbuf;sr.playbackRate.value=+$('spd').value;sr.connect(A.destination);sr.onended=()=>{if(pvSrc===sr)pvStop()};pvSrc=sr;sr.start();$('pvB').textContent='■ Stop'};
+async function toWav16k(buf,t0,t1){const sr=16000,n=Math.max(1,Math.ceil((t1-t0)*sr)),OC=window.OfflineAudioContext||window.webkitOfflineAudioContext,oc=new OC(1,n,sr),so=oc.createBufferSource();so.buffer=buf;so.connect(oc.destination);so.start(0,t0,t1-t0);const r=await oc.startRendering(),d=r.getChannelData(0),o=new DataView(new ArrayBuffer(44+n*2)),w=(p,t)=>{for(let i=0;i<t.length;i++)o.setUint8(p+i,t.charCodeAt(i))};
+ w(0,'RIFF');o.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');o.setUint32(16,16,true);o.setUint16(20,1,true);o.setUint16(22,1,true);o.setUint32(24,sr,true);o.setUint32(28,sr*2,true);o.setUint16(32,2,true);o.setUint16(34,16,true);w(36,'data');o.setUint32(40,n*2,true);
+ for(let i=0;i<n;i++){const v=Math.max(-1,Math.min(1,d[i]||0));o.setInt16(44+i*2,v<0?v*32768:v*32767,true)}return new Blob([o],{type:'audio/wav'})}
+$('imp').onclick=()=>$('af').click();$('af').onchange=async e=>{const f=e.target.files[0];if(!f)return;say('Importing voice & transcribing...');
+ try{const buf=await getAC().decodeAudioData(await f.arrayBuffer());vbuf=buf;$('vi').textContent=mmss(buf.duration);$('wave').textContent=mmss(buf.duration)+'s';
+  const CH=240,nC=Math.ceil(buf.duration/CH),out=[];for(let k=0;k<nC;k++){say('Transcribing '+(k+1)+'/'+nC+'...');const wav=await toWav16k(buf,k*CH,Math.min(buf.duration,(k+1)*CH));const j=await gemM('txt',{contents:[{parts:[{inlineData:{mimeType:'audio/wav',data:await b64(wav)}},{text:'এই অডিওর কথাগুলো হুবহু লিখে দাও। শুধু লেখা, অন্য কিছু নয়।'}]}]});out.push(txt(j))}
+  $('script').value=out.join(' ');say('Voice imported & script filled.')}catch(e){say(e.message,1)}e.target.value=''};
+
+// effects
+const R=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)/2147483647})();
+function mkP(n,W,H,f){return Array.from({length:n},()=>f(R(),R(),R(),W,H))}
+let PT={};function layer(x,W,H,type,t){if(!type||type==='none')return;
+ if(!PT[type]){PT[type]=type==='Rain'?mkP(120,W,H,(a,b,c)=>({x:a*W,y:b*H,v:900+c*700,l:18+c*22})):type==='Snow'?mkP(90,W,H,(a,b,c)=>({x:a*W,y:b*H,v:50+c*90,r:1.5+c*3.5,p:a*9})):type==='Embers'?mkP(70,W,H,(a,b,c)=>({x:a*W,y:b*H,v:40+c*120,r:1+c*3,p:a*9})):type==='Dust'?mkP(60,W,H,(a,b,c)=>({x:a*W,y:b*H,v:8+c*20,r:1+c*2.5,p:b*9})):type==='Love'?mkP(26,W,H,(a,b,c)=>({x:a*W,y:b*H,v:40+c*80,r:14+c*26,p:a*9})):[]}
+ const p=PT[type];x.save();
+ if(type==='Rain'){x.strokeStyle='rgba(190,210,255,.45)';x.lineWidth=1.3;p.forEach(o=>{const y=(o.y+t*o.v)%(H+40)-20;x.beginPath();x.moveTo(o.x,y);x.lineTo(o.x-o.l*.2,y+o.l);x.stroke()})}
+ else if(type==='Snow'||type==='Dust'){x.fillStyle=type==='Snow'?'rgba(255,255,255,.85)':'rgba(255,235,200,.35)';p.forEach(o=>{const y=(o.y+t*o.v)%(H+20)-10,xx=o.x+Math.sin(t+o.p)*22;x.beginPath();x.arc(xx,y,o.r,0,7);x.fill()})}
+ else if(type==='Embers'){p.forEach(o=>{const y=H-((H-o.y)+t*o.v)%(H+20)+10,xx=o.x+Math.sin(t*1.5+o.p)*18;x.fillStyle='rgba(255,'+(120+o.r*20|0)+',40,'+(.5+.4*Math.sin(t*5+o.p))+')';x.shadowColor='#ff8a2a';x.shadowBlur=10;x.beginPath();x.arc(xx,y,o.r,0,7);x.fill()})}
+ else if(type==='Love'){x.textAlign='center';p.forEach(o=>{const y=H-((H-o.y)+t*o.v)%(H+60)+30,xx=o.x+Math.sin(t+o.p)*30;x.font=o.r+'px serif';x.fillStyle='rgba(255,80,130,.75)';x.fillText('♥',xx,y)})}
+ else if(type==='Damage film'){x.fillStyle='rgba(0,0,0,'+(Math.random()*.08)+')';x.fillRect(0,0,W,H);x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=1;for(let i=0;i<3;i++){if(Math.random()<.5){const xx=Math.random()*W;x.beginPath();x.moveTo(xx,0);x.lineTo(xx+(Math.random()*8-4),H);x.stroke()}}for(let i=0;i<25;i++){x.fillStyle='rgba(255,255,255,'+Math.random()*.5+')';x.fillRect(Math.random()*W,Math.random()*H,1.5,1.5)}}
+ else if(type==='Glowing'){const g=x.createRadialGradient(W*.5,H*.4,0,W*.5,H*.4,H*(.6+.1*Math.sin(t*2)));g.addColorStop(0,'rgba(255,200,120,.28)');g.addColorStop(1,'rgba(255,200,120,0)');x.fillStyle=g;x.fillRect(0,0,W,H)}
+ x.restore()}
+const fxCSS=()=>({drama:'contrast(1.2) saturate(1.15) brightness(.95)',none:'none',warm:'sepia(.35) saturate(1.2)',bw:'grayscale(1) contrast(1.15)'}[$('fx').value]);
+function caps(s,total){const parts=(s.match(/[^।\.\?!]+[।\.\?!]?/g)||[s]).map(a=>a.trim()).filter(Boolean),len=parts.reduce((a,b)=>a+b.length,0);let acc=0;return parts.map(p=>{const a=acc/len*total;acc+=p.length;return{t:p,a,b:acc/len*total}})}
+function wrap(x,text,maxW){const w=text.split(' '),L=[];let c='';for(const k of w){if(x.measureText(c+' '+k).width>maxW&&c){L.push(c);c=k}else c=c?c+' '+k:k}if(c)L.push(c);return L}
+
+// export
+$('export').onclick=async()=>{if(busy)return;if(!frames.length)return say('Gallery খালি।',1);busy=true;$('export').disabled=true;try{WL=await navigator.wakeLock.request('screen')}catch(_){}$('dl').classList.add('hid');$('big').classList.add('hid');PT={};
+ try{const H=+$('res').value,W=Math.round(H*16/9),c=$('cv');c.width=W;c.height=H;const x=c.getContext('2d');
+  const bm=await Promise.all(frames.map(f=>createImageBitmap(f.blob))),exB=exF&&exDur?await createImageBitmap(exF.blob):null;
+  const slide=+$('sl').value,zp=+$('zm').value/100,vs=+$('spd').value,total=vbuf?vbuf.duration/vs:(+$('dur').value||bm.length*slide),ex=exB?exDur:0,end=total+ex;
+  let order=[];const need=Math.ceil(total/slide);while(order.length<need){let a=bm.map((b,i)=>i);if($('shuf').value==='1')for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}order=order.concat(a)}
+  const A=getAC();await A.resume();const dest=A.createMediaStreamDestination();let bgEl=null,src=null;
+  if(vbuf){src=A.createBufferSource();src.buffer=vbuf;src.playbackRate.value=vs;src.connect(dest)}
+  if(bgf){bgEl=new Audio(URL.createObjectURL(bgf));bgEl.loop=true;const s=A.createMediaElementSource(bgEl),g=A.createGain();g.gain.value=$('bg').value/100;s.connect(g).connect(dest)}
+  let hv=null;if(hookF){hv=document.createElement('video');hv.playsInline=true;hv.src=URL.createObjectURL(hookF);await new Promise(r=>{hv.onloadeddata=r;hv.onerror=r});hv.muted=true;}
+  const stream=new MediaStream([...c.captureStream(30).getVideoTracks(),...dest.stream.getAudioTracks()]);
+  let mime=['video/mp4;codecs=avc1','video/webm;codecs=vp9,opus','video/webm'].find(m=>MediaRecorder.isTypeSupported(m))||'';
+  const rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:H>=1080?8e6:5e6}),ch=[];rec.ondataavailable=e=>e.data.size&&ch.push(e.data);
+  rec.onstop=()=>{const bl=new Blob(ch,{type:mime||'video/webm'}),u=URL.createObjectURL(bl);$('dl').href=u;$('dl').download='natok-review.'+(mime.includes('mp4')?'mp4':'webm');$('dl').classList.remove('hid');$('big').src=u;$('big').classList.remove('hid');$('pb').style.width='100%';say('Export done ('+mmss(end)+')');if(bgEl)bgEl.pause();if(hv)hv.pause();bm.forEach(b=>b.close&&b.close());try{exB&&exB.close()}catch(_){}try{WL&&WL.release()}catch(_){}busy=false;$('export').disabled=false};
+  const capOn=$('cc').classList.contains('on'),cl=capOn?caps($('script').value,total):[],ovT=$('ovl').value,frm=$('frm').value,bl=$('bl').classList.contains('on');
+  const fxv=$('fx').value,frame=(b,z)=>{if(CF)x.filter=fxCSS();x.fillStyle='#000';x.fillRect(0,0,W,H);x.drawImage(b,(W-W*z)/2,(H-H*z)/2,W*z,H*z);x.filter='none';if(!CF)fxFB(x,W,H,fxv)};
+  let done=false,live=false,wk=null;try{wk=new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(1),40)'])));wk.onmessage=()=>{if(live&&document.hidden)step()}}catch(_){}
+  let t0=performance.now();
+  const drawAt=(el)=>{
+   if(el<total){const i=Math.floor(el/slide),p=(el%slide)/slide;frame(bm[order[i]],i%2?1+zp*(1-p):1+zp*p)}else frame(exB,1);
+   const vg=x.createRadialGradient(W/2,H/2,H*.4,W/2,H/2,H*.95);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.45)');x.fillStyle=vg;x.fillRect(0,0,W,H);
+   layer(x,W,H,ovT,el);
+   if(frm==='cine'){x.fillStyle='#000';x.fillRect(0,0,W,H*.1);x.fillRect(0,H*.9,W,H*.1)}
+   if(frm==='pola'){x.strokeStyle='#f4efe6';x.lineWidth=H*.03;x.strokeRect(H*.015,H*.015,W-H*.03,H-H*.03)}
+   if(frm==='gold'){x.strokeStyle='#e8b04a';x.lineWidth=H*.012;x.strokeRect(H*.02,H*.02,W-H*.04,H-H*.04);x.lineWidth=2;x.strokeRect(H*.04,H*.04,W-H*.08,H-H*.08)}
+   if(bl){const a=.55+.4*Math.sin(el*3);x.save();x.strokeStyle='rgba(255,60,140,'+a+')';x.shadowColor='#ff3c8c';x.shadowBlur=22;x.lineWidth=H*.008;x.strokeRect(H*.01,H*.01,W-H*.02,H-H*.02);x.restore()}
+   if(logo){const w=W*logoSz/100*.4,h=w*logo.height/logo.width;x.globalAlpha=.92;x.drawImage(logo,W-w-W*.02,H*.03,w,h);x.globalAlpha=1}
+   if(loadInt&&el%loadInt<3&&el>2){const p=(el%loadInt)/3,bw=W*.3,bh=H*.05,bx=W*.02,by=H*.04;x.fillStyle='rgba(0,0,0,.6)';x.fillRect(bx,by,bw,bh);x.fillStyle='#ff3d7f';x.fillRect(bx,by,bw*p,bh)}
+   if(hv){if(el<hookDur){x.globalAlpha=Math.min(1,(hookDur-el)*2);cover(x,hv,hv.videoWidth||16,hv.videoHeight||9,W,H,1);x.globalAlpha=1}else if(!hv.paused)hv.pause()}
+   if(hook&&el<3){x.globalAlpha=Math.min(1,(3-el));cover(x,hook,hook.width,hook.height,W,H,1);x.globalAlpha=1}
+   const cur=cl.find(k=>el>=k.a&&el<k.b);if(cur&&el<total){x.font='700 '+Math.round(H*.05)+'px "Noto Sans Bengali",sans-serif';x.textAlign='center';x.lineJoin='round';const L=wrap(x,cur.t,W*.86),lh=H*.065;L.forEach((s,i)=>{const yy=H*.9-(L.length-1-i)*lh;x.lineWidth=H*.012;x.strokeStyle='#000';x.strokeText(s,W/2,yy);x.fillStyle='#fff';x.fillText(s,W/2,yy)})}
+   };
+  const step=()=>{if(done)return;const el=(performance.now()-t0)/1000;if(el>=end){done=true;try{wk&&wk.terminate()}catch(_){}rec.stop();return}drawAt(el);$('pb').style.width=(el/end*100)+'%';say('Rendering '+mmss(el)+' / '+mmss(end)+' — ট্যাব খোলা রাখুন, স্ক্রিন বন্ধ করবেন না')};
+  const fast=async()=>{let venc=null,aenc=null;try{
+   if(!(window.VideoEncoder&&window.AudioEncoder&&window.AudioData&&window.VideoFrame&&window.OfflineAudioContext))return false;
+   say('দ্রুত Export প্রস্তুত হচ্ছে...');
+   const M=await import('https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.3/+esm');
+   let vc=null;for(const k of ['avc1.640028','avc1.4d0028','avc1.42001f']){const cfg={codec:k,width:W,height:H,bitrate:H>=1080?4e6:2.5e6,framerate:30};try{if((await VideoEncoder.isConfigSupported(cfg)).supported){vc=cfg;break}}catch(_){}}
+   if(!vc)return false;
+   const hasA=!!(vbuf||bgf),SR=44100;let ac2=null;
+   if(hasA){ac2={codec:'mp4a.40.2',sampleRate:SR,numberOfChannels:2,bitrate:128000};if(!(await AudioEncoder.isConfigSupported(ac2)).supported)return false}
+   const tgt=new M.ArrayBufferTarget(),mux=new M.Muxer({target:tgt,video:{codec:'avc',width:W,height:H,frameRate:30},...(hasA?{audio:{codec:'aac',numberOfChannels:2,sampleRate:SR}}:{}),fastStart:'in-memory'});
+   let err=null;venc=new VideoEncoder({output:(k,m)=>mux.addVideoChunk(k,m),error:e=>{err=e}});venc.configure(vc);
+   if(hasA){say('অডিও মিক্স হচ্ছে...');const oc=new OfflineAudioContext(2,Math.ceil(end*SR),SR);
+    if(vbuf){const o=oc.createBufferSource();o.buffer=vbuf;o.playbackRate.value=vs;o.connect(oc.destination);o.start(0)}
+    if(bgf){const bb=await oc.decodeAudioData(await bgf.arrayBuffer()),o=oc.createBufferSource(),g=oc.createGain();o.buffer=bb;o.loop=true;g.gain.value=$('bg').value/100;o.connect(g).connect(oc.destination);o.start(0)}
+    const mix=await oc.startRendering();aenc=new AudioEncoder({output:(k,m)=>mux.addAudioChunk(k,m),error:e=>{err=e}});aenc.configure(ac2);
+    const L=mix.getChannelData(0),Rr=mix.getChannelData(1),n=mix.length;
+    for(let q=0;q<n;q+=4096){const m=Math.min(4096,n-q),d=new Float32Array(m*2);d.set(L.subarray(q,q+m),0);d.set(Rr.subarray(q,q+m),m);const ad=new AudioData({format:'f32-planar',sampleRate:SR,numberOfFrames:m,numberOfChannels:2,timestamp:Math.round(q/SR*1e6),data:d});aenc.encode(ad);ad.close();if(err)throw err;while(aenc.encodeQueueSize>16)await new Promise(r=>setTimeout(r,4))}
+    await aenc.flush()}
+   const N=Math.round(end*30),mc=new MessageChannel(),Y=()=>new Promise(r=>{mc.port1.onmessage=()=>r();mc.port2.postMessage(0)});
+   for(let i=0;i<N;i++){const t=i/30;
+    if(hv&&t<hookDur){hv.currentTime=Math.min(t,Math.max(0,(hv.duration||t)-.05));await new Promise(r=>{const h=()=>{clearTimeout(to);hv.removeEventListener('seeked',h);r()},to=setTimeout(h,2000);hv.addEventListener('seeked',h)})}
+    drawAt(t);const vf=new VideoFrame(c,{timestamp:Math.round(i*1e6/30),duration:Math.round(1e6/30)});venc.encode(vf,{keyFrame:i%90===0});vf.close();
+    if(err)throw err;while(venc.encodeQueueSize>6)await new Promise(r=>setTimeout(r,4));
+    if(i%8===0){$('pb').style.width=(i/N*100)+'%';say('দ্রুত Export '+mmss(t)+' / '+mmss(end));await Y()}}
+   await venc.flush();if(err)throw err;mux.finalize();
+   mime='video/mp4';ch.push(new Blob([tgt.buffer],{type:'video/mp4'}));try{wk&&wk.terminate()}catch(_){}done=true;rec.onstop();return true
+  }catch(e){try{venc&&venc.state!=='closed'&&venc.close()}catch(_){}try{aenc&&aenc.state!=='closed'&&aenc.close()}catch(_){}console.warn(e);say('দ্রুত পদ্ধতি চলেনি, সাধারণ পদ্ধতিতে হচ্ছে...');return false}};
+
+  if(await fast())return;t0=performance.now();live=true;if(hv)hv.currentTime=0;rec.start(500);if(src)src.start();if(bgEl)bgEl.play();if(hv)hv.play().catch(()=>{});const loop=()=>{if(!done){step();requestAnimationFrame(loop)}};loop();
+ }catch(e){say(e.message,1);try{WL&&WL.release()}catch(_){}busy=false;$('export').disabled=false}};
+
+// --- Android (Capacitor): save/share exported video, keep screen awake
+$('dl').addEventListener('click',async e=>{const C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;e.preventDefault();
+ try{say('ভিডিও সেভ হচ্ছে...');const blob=await (await fetch($('dl').href)).blob();const data=await b64(blob);const name=$('dl').download||'natok-review.mp4';
+  const r=await C.Plugins.Filesystem.writeFile({path:name,data,directory:'DOCUMENTS'});say('সেভ হয়েছে: Documents/'+name);
+  try{await C.Plugins.Share.share({title:name,url:r.uri})}catch(_){}}catch(err){say('সেভ ব্যর্থ: '+err.message,1)}});
+</script>
+</body>
+</html>
